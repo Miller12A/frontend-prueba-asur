@@ -1,0 +1,110 @@
+<div class="p-8 space-y-8 max-w-6xl mx-auto">
+  <!-- Header -->
+  <div class="flex justify-between items-center">
+    <h1 class="text-4xl font-bold text-gray-900">📇 Contactos</h1>
+    <div class="flex gap-4">
+      <button
+        (click)="mostrarModalCrear = true"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-md transition duration-200"
+      >
+        + Nuevo contacto
+      </button>
+    </div>
+  </div>
+
+  <div class="relative">
+    <input
+      type="text"
+      [(ngModel)]="busqueda"
+      (ngModelChange)="buscarContacto()"
+      placeholder="Buscar por nombre, teléfono o correo..."
+      class="w-full px-5 py-3 pl-12 rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700"
+    />
+    <span class="absolute left-4 top-3 text-gray-400">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+        />
+      </svg>
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div
+      *ngFor="let contacto of contactosPaginados"
+      [class.border-blue-500]="
+        contactoSeleccionado?.id_contacto === contacto.id_contacto
+      "
+      class="bg-white border border-gray-200 hover:border-blue-500 hover:shadow-xl transition-shadow duration-200 rounded-2xl p-6 cursor-pointer shadow-sm"
+      (click)="seleccionarContacto(contacto)"
+    >
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-semibold text-gray-800">
+            {{ contacto.nombre }}
+          </h2>
+          <span class="text-sm font-medium text-gray-500">{{
+            contacto.apellido
+          }}</span>
+        </div>
+        <p class="text-gray-600 text-sm">{{ contacto.telefono }}</p>
+        <p class="text-gray-500 text-sm">{{ contacto.correo }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-center items-center gap-2 pt-6">
+    <button
+      (click)="cambiarPagina(paginaActual - 1)"
+      [disabled]="paginaActual === 1"
+      class="px-4 py-2 rounded-lg bg-gray-100 text-sm hover:bg-gray-200 disabled:opacity-50"
+    >
+      ⬅ Anterior
+    </button>
+
+    <ng-container *ngFor="let p of totalPaginasArray">
+      <button
+        (click)="cambiarPagina(p)"
+        class="px-4 py-2 rounded-lg text-sm transition"
+        [class.bg-blue-600]="p === paginaActual"
+        [class.text-white]="p === paginaActual"
+        [class.bg-gray-100]="p !== paginaActual"
+        [class.text-gray-800]="p !== paginaActual"
+      >
+        {{ p }}
+      </button>
+    </ng-container>
+
+    <button
+      (click)="cambiarPagina(paginaActual + 1)"
+      [disabled]="paginaActual === totalPaginas"
+      class="px-4 py-2 rounded-lg bg-gray-100 text-sm hover:bg-gray-200 disabled:opacity-50"
+    >
+      Siguiente ➡
+    </button>
+  </div>
+</div>
+
+<!-- Modales -->
+<app-modal-contact
+  [contacto]="contactoDetalle"
+  [visible]="mostrarModal"
+  (cerrar)="cerrarModal()"
+  (guardar)="guardarContacto($event)"
+  (eliminar)="eliminarContacto($event)"
+></app-modal-contact>
+
+<app-modal-create-contact
+  [visible]="mostrarModalCrear"
+  (cerrar)="mostrarModalCrear = false"
+  (crear)="crearNuevoContacto($event)"
+></app-modal-create-contact>

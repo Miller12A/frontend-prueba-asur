@@ -1,0 +1,182 @@
+<div
+  *ngIf="visible && contacto"
+  class="fixed inset-0 bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
+  (click)="onCerrar()"
+>
+  <div
+    class="bg-white w-full max-w-md p-8 rounded-xl shadow-lg relative"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      class="absolute top-3 right-3 text-gray-500 hover:text-red-600 text-2xl font-bold"
+      (click)="onCerrar()"
+      aria-label="Cerrar modal"
+    >
+      &times;
+    </button>
+
+    <h2 class="text-3xl font-bold mb-6 text-blue-700">
+      👤 Detalle del Contacto
+    </h2>
+
+    <form (ngSubmit)="guardarCambios()" #form="ngForm" class="space-y-5">
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="nombre"
+          >Nombre</label
+        >
+        <input
+          id="nombre"
+          name="nombre"
+          [(ngModel)]="editableContacto.nombre"
+          [readonly]="!modoEdicion"
+          required
+          minlength="4"
+          pattern="^[A-Za-zÀ-ÿ\u00f1\u00d1\s]+$"
+          #nombre="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100"
+        />
+        <p
+          *ngIf="nombre.invalid && nombre.touched"
+          class="text-red-500 text-sm"
+        >
+          <span *ngIf="nombre.errors?.['required']"
+            >El nombre es obligatorio.</span
+          >
+          <span *ngIf="nombre.errors?.['minlength']"
+            >Debe tener al menos 4 letras.</span
+          >
+          <span *ngIf="nombre.errors?.['pattern']"
+            >Solo letras y espacios permitidos.</span
+          >
+        </p>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="apellido"
+          >Apellido</label
+        >
+        <input
+          id="apellido"
+          name="apellido"
+          [(ngModel)]="editableContacto.apellido"
+          [readonly]="!modoEdicion"
+          required
+          minlength="4"
+          pattern="^[A-Za-zÀ-ÿ\u00f1\u00d1\s]+$"
+          #apellido="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100"
+        />
+        <p
+          *ngIf="apellido.invalid && apellido.touched"
+          class="text-red-500 text-sm"
+        >
+          <span *ngIf="apellido.errors?.['required']"
+            >El apellido es obligatorio.</span
+          >
+          <span *ngIf="apellido.errors?.['minlength']"
+            >Debe tener al menos 4 letras.</span
+          >
+          <span *ngIf="apellido.errors?.['pattern']"
+            >Solo letras y espacios permitidos.</span
+          >
+        </p>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="telefono"
+          >Teléfono</label
+        >
+        <input
+          id="telefono"
+          name="telefono"
+          [(ngModel)]="editableContacto.telefono"
+          [readonly]="!modoEdicion"
+          required
+          pattern="^[0-9]{10}$"
+          maxlength="10"
+          minlength="10"
+          #telefono="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100"
+        />
+        <p
+          *ngIf="telefono.invalid && telefono.touched"
+          class="text-red-500 text-sm"
+        >
+          <span *ngIf="telefono.errors?.['required']"
+            >El teléfono es obligatorio.</span
+          >
+          <span *ngIf="telefono.errors?.['pattern']"
+            >Debe tener 10 números exactos.</span
+          >
+        </p>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="correo"
+          >Correo</label
+        >
+        <input
+          id="correo"
+          name="correo"
+          [(ngModel)]="editableContacto.correo"
+          [readonly]="!modoEdicion"
+          type="email"
+          required
+          #correo="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100"
+        />
+        <p
+          *ngIf="correo.invalid && correo.touched"
+          class="text-red-500 text-sm"
+        >
+          <span *ngIf="correo.errors?.['required']"
+            >El correo es obligatorio.</span
+          >
+          <span *ngIf="correo.errors?.['email']"
+            >Debe tener formato válido.
+          </span>
+        </p>
+      </div>
+
+      <div class="flex justify-between pt-4">
+        <button
+          *ngIf="!modoEdicion"
+          type="button"
+          (click)="eliminarContacto()"
+          class="px-5 py-2 rounded-lg border border-red-600 text-red-600 hover:bg-red-600 hover:text-white transition"
+        >
+          Eliminar
+        </button>
+
+        <div class="flex space-x-3">
+          <button
+            *ngIf="modoEdicion"
+            type="submit"
+            [disabled]="form.invalid"
+            class="px-5 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Guardar
+          </button>
+
+          <button
+            type="button"
+            (click)="toggleModoEdicion()"
+            *ngIf="!modoEdicion"
+            class="px-5 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition"
+          >
+            Editar
+          </button>
+
+          <button
+            *ngIf="modoEdicion"
+            type="button"
+            (click)="cancelarEdicion()"
+            class="px-5 py-2 rounded-lg border border-gray-400 text-gray-600 hover:bg-gray-200 transition"
+          >
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="fixed top-5 right-5 z-[9999] space-y-4">
+  <div
+    *ngFor="let toast of toasts; let i = index"
+    class="flex items-start bg-white shadow-md rounded-xl px-5 py-4 w-80 relative border-l-4"
+    [ngClass]="{
+      'border-green-500': toast.tipo === 'exito',
+      'border-red-500': toast.tipo === 'error',
+      'border-yellow-400': toast.tipo === 'advertencia',
+      'border-blue-500': toast.tipo === 'info'
+    }"
+  >
+    <!-- Icono -->
+    <div class="mt-1 mr-3">
+      <span
+        [ngClass]="{
+          'text-green-500': toast.tipo === 'exito',
+          'text-red-500': toast.tipo === 'error',
+          'text-yellow-400': toast.tipo === 'advertencia',
+          'text-blue-500': toast.tipo === 'info'
+        }"
+      >
+      </span>
+    </div>
+
+    <div class="flex-1">
+      <p class="font-semibold text-sm text-gray-900">
+        {{ obtenerTitulo(toast.tipo) }}
+      </p>
+      <p class="text-sm text-gray-600">{{ toast.mensaje }}</p>
+    </div>
+
+    <button
+      class="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+      (click)="cerrarToast(i)"
+    >
+      ✕
+    </button>
+  </div>
+</div>

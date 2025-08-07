@@ -1,0 +1,137 @@
+<div
+  *ngIf="visible"
+  class="fixed inset-0 bg-opacity-30 backdrop-blur-sm flex justify-center items-center z-50"
+  (click)="onCerrar()"
+>
+  <div
+    class="bg-white w-full max-w-md p-8 rounded-xl shadow-lg relative"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      class="absolute top-3 right-3 text-gray-500 hover:text-red-600 text-2xl font-bold"
+      (click)="onCerrar()"
+      aria-label="Cerrar modal"
+    >
+      &times;
+    </button>
+
+    <h2 class="text-3xl font-bold mb-6 text-green-700">➕ Nuevo Contacto</h2>
+
+    <form (ngSubmit)="guardar()" #form="ngForm" class="space-y-5">
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="nombre"
+          >Nombre</label
+        >
+        <input
+          id="nombre"
+          name="nombre"
+          [(ngModel)]="nuevoContacto.nombre"
+          required
+          minlength="4"
+          pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
+          #nombre="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <div
+          *ngIf="nombre.invalid && nombre.touched"
+          class="text-sm text-red-600 mt-1"
+        >
+          <div *ngIf="nombre.errors?.['required']">
+            El nombre es obligatorio.
+          </div>
+          <div *ngIf="nombre.errors?.['minlength']">Mínimo 4 caracteres.</div>
+          <div *ngIf="nombre.errors?.['pattern']">Solo se permiten letras.</div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="apellido"
+          >Apellido</label
+        >
+        <input
+          id="apellido"
+          name="apellido"
+          [(ngModel)]="nuevoContacto.apellido"
+          required
+          minlength="4"
+          pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
+          #apellido="ngModel"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <div
+          *ngIf="apellido.invalid && apellido.touched"
+          class="text-sm text-red-600 mt-1"
+        >
+          <div *ngIf="apellido.errors?.['required']">
+            El apellido es obligatorio.
+          </div>
+          <div *ngIf="apellido.errors?.['minlength']">Mínimo 4 caracteres.</div>
+          <div *ngIf="apellido.errors?.['pattern']">
+            Solo se permiten letras.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="telefono"
+          >Teléfono</label
+        >
+        <input
+          id="telefono"
+          name="telefono"
+          [(ngModel)]="nuevoContacto.telefono"
+          required
+          pattern="^[0-9]{10}$"
+          maxlength="10"
+          minlength="10"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <small class="text-gray-500">Solo 10 dígitos numéricos</small>
+      </div>
+
+      <div>
+        <label class="block mb-1 font-semibold text-gray-700" for="correo"
+          >Correo</label
+        >
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          email
+          required
+          #correo="ngModel"
+          [(ngModel)]="nuevoContacto.correo"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+
+        <div
+          *ngIf="correo.invalid && correo.touched"
+          class="text-sm text-red-600 mt-1"
+        >
+          <div *ngIf="correo.errors?.['required']">
+            El correo es obligatorio.
+          </div>
+          <div *ngIf="correo.errors?.['email']">Ingresa un correo válido.</div>
+        </div>
+      </div>
+
+      <div class="flex justify-end space-x-3 pt-4">
+        <button
+          type="submit"
+          [disabled]="form.invalid"
+          class="px-5 py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-900 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Guardar
+        </button>
+
+        <button
+          type="button"
+          (click)="cancelar()"
+          class="px-5 py-2 rounded-lg border border-gray-400 text-gray-600 hover:bg-gray-200 transition"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
